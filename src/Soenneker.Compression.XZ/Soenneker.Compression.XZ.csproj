@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Lzma.Net" Version="5.8.5.2" />
-        <PackageReference Include="Soenneker.Utils.File" Version="11.0.2379" />
+        <PackageReference Include="Soenneker.Utils.File" Version="11.0.2380" />
     </ItemGroup>
 </Project>
