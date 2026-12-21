@@ -1,3 +1,4 @@
+using System;
 using LzmaNet;
 using Soenneker.Compression.XZ.Abstract;
 using System.Threading;
@@ -12,6 +13,10 @@ namespace Soenneker.Compression.XZ;
 /// <inheritdoc cref="IXZUtil"/>
 public sealed class XZUtil : IXZUtil
 {
+    private static readonly Action<ILogger, string, string, Exception?> _logDecompress =
+        LoggerMessage.Define<string, string>(LogLevel.Debug, default, "Decompressing XZ file: {XzFilePath} to {OutputFilePath} ...",
+            new LogDefineOptions { SkipEnabledCheck = true });
+
     private readonly ILogger<XZUtil> _logger;
     private readonly IFileUtil _fileUtil;
 
@@ -29,7 +34,7 @@ public sealed class XZUtil : IXZUtil
         cancellationToken.ThrowIfCancellationRequested();
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Decompressing XZ file: {XzFilePath} to {OutputFilePath} ...", filePath, outputFilePath);
+            _logDecompress(_logger, filePath, outputFilePath, null);
 
         await _fileUtil.WriteAtomically(outputFilePath, async (output, ct) =>
         {
